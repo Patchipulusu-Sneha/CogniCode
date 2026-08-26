@@ -62,7 +62,7 @@ export const useAdminStore = create((set, get) => ({
   },
 
   logout: () => {
-    localStorage.removeItem('admin_token');
+    sessionStorage.removeItem('admin_token');
     set({ admin: null, isAuthenticated: false });
   },
 

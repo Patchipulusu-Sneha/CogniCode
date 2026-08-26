@@ -11,7 +11,7 @@ const client = axios.create({
 });
 
 client.interceptors.request.use((config) => {
-  const token = localStorage.getItem('admin_token');
+  const token = sessionStorage.getItem('admin_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -23,7 +23,7 @@ export const api = {
   login: async (username, password) => {
     try {
       const res = await client.post('/admin/login', { username, password });
-      localStorage.setItem('admin_token', res.data.token);
+      sessionStorage.setItem('admin_token', res.data.token);
       return res.data;
     } catch (err) {
       console.warn('API connection failed. Falling back to local MockDB.');
@@ -32,7 +32,7 @@ export const api = {
       if (!isAdmin) {
         throw new Error('Invalid Admin Credentials');
       }
-      localStorage.setItem('admin_token', 'mock_admin_token');
+      sessionStorage.setItem('admin_token', 'mock_admin_token');
       return { success: true, token: 'mock_admin_token', user: db.admin };
     }
   },
@@ -42,7 +42,7 @@ export const api = {
       const res = await client.get('/admin/me');
       return res.data;
     } catch (err) {
-      const token = localStorage.getItem('admin_token');
+      const token = sessionStorage.getItem('admin_token');
       if (!token || token !== 'mock_admin_token') return null;
       const db = getMockDb();
       return db.admin;

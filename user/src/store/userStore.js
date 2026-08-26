@@ -77,7 +77,7 @@ export const useUserStore = create((set, get) => ({
   },
 
   logout: () => {
-    localStorage.removeItem('user_token');
+    sessionStorage.removeItem('user_token');
     set({ user: null, isAuthenticated: false });
   },
 

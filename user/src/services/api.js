@@ -12,7 +12,7 @@ const client = axios.create({
 
 // Configure token injection if it exists
 client.interceptors.request.use((config) => {
-  const token = localStorage.getItem('user_token');
+  const token = sessionStorage.getItem('user_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -113,7 +113,7 @@ export const api = {
   login: async (username, password) => {
     try {
       const res = await client.post('/auth/login', { username, password });
-      localStorage.setItem('user_token', res.data.token);
+      sessionStorage.setItem('user_token', res.data.token);
       return res.data;
     } catch (err) {
       console.warn('API connection failed. Falling back to local MockDB.');
@@ -125,7 +125,7 @@ export const api = {
       if (user.status === 'Banned') {
         throw new Error('This account has been banned by the Administrator.');
       }
-      localStorage.setItem('user_token', `mock_token_${user.id}`);
+      sessionStorage.setItem('user_token', `mock_token_${user.id}`);
       return { success: true, token: `mock_token_${user.id}`, user };
     }
   },
@@ -167,7 +167,7 @@ export const api = {
       const res = await client.get('/auth/me');
       return res.data;
     } catch (err) {
-      const token = localStorage.getItem('user_token');
+      const token = sessionStorage.getItem('user_token');
       if (!token || !token.startsWith('mock_token_')) return null;
       const userId = parseInt(token.replace('mock_token_', ''));
       const db = getMockDb();
