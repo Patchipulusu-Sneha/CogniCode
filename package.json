@@ -1,0 +1,14 @@
+{
+  "name": "leetcode-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix user && npm install --prefix admin",
+    "dev": "concurrently \"npm run dev --prefix user\" \"npm run dev --prefix admin\"",
+    "dev:user": "npm run dev --prefix user",
+    "dev:admin": "npm run dev --prefix admin"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  background: rgba(47, 54, 117, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(112, 166, 193, 0.15);
+}
+
+.dark .glass-panel {
+  background: rgba(47, 54, 117, 0.25);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(112, 166, 193, 0.3);
+}
+
+.glass-panel-heavy {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.dark .glass-panel-heavy {
+  background: rgba(47, 54, 117, 0.45);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(112, 166, 193, 0.4);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2F3675;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #315594;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Heatmap styles styling */
+.react-calendar-heatmap .color-empty {
+  fill: #f3f4f6;
+}
+.dark .react-calendar-heatmap .color-empty {
+  fill: #1e1e1e;
+}
+.react-calendar-heatmap .color-scale-1 {
+  fill: rgba(37, 99, 235, 0.2);
+}
+.react-calendar-heatmap .color-scale-2 {
+  fill: rgba(37, 99, 235, 0.4);
+}
+.react-calendar-heatmap .color-scale-3 {
+  fill: rgba(37, 99, 235, 0.7);
+}
+.react-calendar-heatmap .color-scale-4 {
+  fill: rgba(37, 99, 235, 1);
+}
+
+.dark .react-calendar-heatmap .color-scale-1 {
+  fill: rgba(112, 166, 193, 0.25);
+}
+.dark .react-calendar-heatmap .color-scale-2 {
+  fill: rgba(112, 166, 193, 0.5);
+}
+.dark .react-calendar-heatmap .color-scale-3 {
+  fill: rgba(112, 166, 193, 0.75);
+}
+.dark .react-calendar-heatmap .color-scale-4 {
+  fill: rgba(112, 166, 193, 1);
+}
+
+/* Animate streaks or progress */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(112, 166, 193, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(112, 166, 193, 0.6);
+  }
+}
+
+.animate-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
